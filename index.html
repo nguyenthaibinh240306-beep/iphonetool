@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Vocabulary</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#dbeafe,#ede9fe);color:#252545}
+header{text-align:center;padding:25px;background:#635bdb;color:white}
+.container{max-width:700px;margin:30px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:20px;text-align:center;box-shadow:0 5px 20px #0001;margin-bottom:20px}
+.word{font-size:38px;font-weight:bold;color:#635bdb}
+button{border:none;padding:12px 20px;border-radius:10px;background:#635bdb;color:white;cursor:pointer;margin:5px;font-size:15px}
+button:hover{background:#4940b0}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px}
+#answer{font-size:20px;margin:15px;min-height:28px}
+.progress{background:#eee;border-radius:20px;height:12px;overflow:hidden}
+#bar{background:#635bdb;height:100%;width:0%}
+</style>
+</head>
+<body>
+<header><h1>📚 ENGLISH VOCABULARY</h1><p>Học từ vựng tiếng Anh mỗi ngày</p></header>
+<div class="container">
+  <div class="card">
+    <h2>🌟 Flashcard</h2>
+    <div class="word" id="word">Beautiful</div>
+    <p id="meaning">Nhấn xem nghĩa để học từ</p>
+    <button onclick="showMeaning()">Xem nghĩa</button>
+    <button onclick="speak()">🔊 Phát âm</button><br>
+    <button onclick="previous()">⬅ Từ trước</button>
+    <button onclick="next()">Từ tiếp ➡</button>
+  </div>
+  <div class="card">
+    <h2>🧠 Kiểm tra từ vựng</h2>
+    <p id="question">Beautiful có nghĩa là gì?</p>
+    <input id="userAnswer" placeholder="Nhập nghĩa tiếng Việt...">
+    <button onclick="checkAnswer()">Kiểm tra</button>
+    <p id="answer"></p><p>Điểm: <span id="score">0</span></p>
+  </div>
+  <div class="card">
+    <h2>📊 Tiến độ học tập</h2>
+    <p>Đã học: <span id="learned">0</span> từ</p>
+    <div class="progress"><div id="bar"></div></div>
+  </div>
+  <div class="card">
+    <h2>➕ Thêm từ vựng mới</h2>
+    <input id="newWord" placeholder="Từ tiếng Anh">
+    <input id="newMeaning" placeholder="Nghĩa tiếng Việt">
+    <button onclick="addWord()">Thêm từ mới</button>
+    <p id="notice"></p>
+  </div>
+</div>
+<script>
+let vocabulary=[
+ {word:"Beautiful",meaning:"Xinh đẹp"},
+ {word:"Important",meaning:"Quan trọng"},
+ {word:"Happy",meaning:"Hạnh phúc"},
+ {word:"Education",meaning:"Giáo dục"},
+ {word:"Environment",meaning:"Môi trường"},
+ {word:"Friendship",meaning:"Tình bạn"},
+ {word:"Knowledge",meaning:"Kiến thức"},
+ {word:"Success",meaning:"Thành công"},
+ {word:"Amazing",meaning:"Tuyệt vời"},
+ {word:"Improve",meaning:"Cải thiện"}
+];
+let index=0,score=0,learned=new Set();
+function displayWord(){
+ document.getElementById("word").innerText=vocabulary[index].word;
+ document.getElementById("meaning").innerText="Nhấn xem nghĩa để học từ";
+ document.getElementById("question").innerText=vocabulary[index].word+" có nghĩa là gì?";
+ document.getElementById("answer").innerText="";
+ document.getElementById("userAnswer").value="";
+}
+function showMeaning(){
+ document.getElementById("meaning").innerText=vocabulary[index].meaning;
+ learned.add(index);updateProgress();
+}
+function speak(){
+ let speech=new SpeechSynthesisUtterance(vocabulary[index].word);
+ speech.lang="en-US";speechSynthesis.speak(speech);
+}
+function next(){index=(index+1)%vocabulary.length;displayWord();}
+function previous(){index=(index-1+vocabulary.length)%vocabulary.length;displayWord();}
+function checkAnswer(){
+ let user=document.getElementById("userAnswer").value.trim().toLowerCase();
+ let correct=vocabulary[index].meaning.toLowerCase();
+ if(user===correct){
+  score++;document.getElementById("answer").innerText="🎉 Chính xác! Bạn thật giỏi!";
+  document.getElementById("answer").style.color="green";
+ }else{
+  document.getElementById("answer").innerText="❌ Chưa đúng! Đáp án: "+vocabulary[index].meaning;
+  document.getElementById("answer").style.color="red";
+ }
+ document.getElementById("score").innerText=score;
+}
+function addWord(){
+ let word=document.getElementById("newWord").value.trim();
+ let meaning=document.getElementById("newMeaning").value.trim();
+ if(!word||!meaning){document.getElementById("notice").innerText="Vui lòng nhập đầy đủ thông tin!";return;}
+ vocabulary.push({word,meaning});
+ document.getElementById("notice").innerText="✅ Đã thêm từ vựng thành công!";
+ document.getElementById("newWord").value="";
+ document.getElementById("newMeaning").value="";
+ updateProgress();
+}
+function updateProgress(){
+ document.getElementById("learned").innerText=learned.size;
+ document.getElementById("bar").style.width=(learned.size/vocabulary.length*100)+"%";
+}
+displayWord();
+</script>
+</body>
+</html>
