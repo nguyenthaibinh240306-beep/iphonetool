@@ -1,0 +1,670 @@
+<html><!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyWithMe — Flashcard Học Ngôn Ngữ</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --text: #18202c;
+      --muted: #5a6577;
+      --border: #dfe5ef;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px 48px;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input, button {
+      font-size: 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #ffffff;
+      border-color: var(--warning);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 2px 12px;
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      margin-bottom: 14px;
+    }
+
+    .tag.learned {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .tag.review {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .front-word {
+      font-size: 34px;
+      font-weight: 700;
+      margin: 4px 0 8px;
+      line-height: 1.25;
+    }
+
+    .phonetic {
+      font-size: 17px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .back-meaning {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .example {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      max-width: 520px;
+    }
+
+    .helper {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .form-title {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 44px 16px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <h1>StudyWithMe</h1>
+        <p>Không gian học ngoại ngữ tập trung — Lật thẻ, nghe phát âm, lưu tiến độ cá nhân</p>
+      </div>
+      <div class="timer-box">
+        <span>Đếm giờ nghĩ:</span>
+        <select id="timerSelect">
+          <option value="0">Tắt</option>
+          <option value="5">5 giây</option>
+          <option value="8">8 giây</option>
+          <option value="12">12 giây</option>
+        </select>
+        <strong id="timerDisplay">--</strong>
+      </div>
+    </header>
+
+    <section class="panel toolbar">
+      <div class="group">
+        <select id="langFilter" aria-label="Lọc ngôn ngữ">
+          <option value="all">Tất cả ngôn ngữ</option>
+          <option value="en">Tiếng Anh</option>
+          <option value="zh">Tiếng Trung</option>
+        </select>
+        <select id="statusFilter" aria-label="Lọc trạng thái">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="new">Mới học</option>
+          <option value="review">Cần ôn lại</option>
+          <option value="learned">Đã thuộc</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <button id="shuffleBtn" type="button">Trộn thẻ</button>
+        <button id="exportBtn" type="button">Xuất JSON</button>
+        <button id="importBtn" type="button">Nhập JSON</button>
+        <input id="importFile" type="file" accept=".json" hidden />
+        <button id="resetBtn" type="button">Khôi phục mẫu</button>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <span id="positionText">Thẻ 0 / 0</span>
+      <span id="summaryText">Đã thuộc: 0 • Cần ôn: 0</span>
+    </div>
+
+    <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Thẻ học từ vựng"></div>
+
+    <div class="controls">
+      <button id="prevBtn" type="button">← Trước</button>
+      <button id="flipBtn" type="button" class="btn-primary">Lật thẻ</button>
+      <button id="speakBtn" type="button">🔊 Nghe từ</button>
+      <button id="slowSpeakBtn" type="button">🐢 Đọc chậm</button>
+      <button id="reviewBtn" type="button" class="btn-warning">Cần ôn lại</button>
+      <button id="learnedBtn" type="button" class="btn-success">Đã thuộc</button>
+      <button id="nextBtn" type="button">Sau →</button>
+    </div>
+
+    <form id="cardForm" class="panel">
+      <h2 class="form-title">Thêm từ vựng vào bộ thẻ của bạn</h2>
+      <div class="form-row">
+        <select id="newLang">
+          <option value="en">Tiếng Anh</option>
+          <option value="zh">Tiếng Trung</option>
+        </select>
+        <input id="newWord" type="text" placeholder="Từ / cụm từ (VD: patient / 准备)" required />
+        <input id="newPhonetic" type="text" placeholder="IPA / Pinyin (VD: /ˈpeɪ.ʃənt/ hoặc zhǔnbèi)" />
+        <input id="newMeaning" type="text" placeholder="Nghĩa tiếng Việt (VD: kiên nhẫn / chuẩn bị)" required />
+      </div>
+      <div class="form-row">
+        <input id="newExample" type="text" placeholder="Câu ví dụ (không bắt buộc)" />
+        <input id="newNote" type="text" placeholder="Mẹo nhớ / lưu ý phát âm (không bắt buộc)" />
+        <button type="submit" class="btn-primary">+ Lưu thẻ mới</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "studywithme_independent_cards_v1";
+
+    const STARTER_CARDS = [
+      {
+        id: 1,
+        lang: "en",
+        word: "fluent",
+        phonetic: "/ˈfluː.ənt/",
+        meaning: "trôi chảy, lưu loát",
+        example: "She speaks English fluently after practicing every day.",
+        note: "Nhấn trọng âm vào âm tiết đầu: FLU-ent.",
+        status: "new"
+      },
+      {
+        id: 2,
+        lang: "en",
+        word: "pronunciation",
+        phonetic: "/prəˌnʌn.siˈeɪ.ʃən/",
+        meaning: "cách phát âm",
+        example: "Clear pronunciation helps others understand you easily.",
+        note: "Chú ý âm /eɪ/ ở gần cuối từ.",
+        status: "new"
+      },
+      {
+        id: 3,
+        lang: "zh",
+        word: "准备",
+        phonetic: "zhǔn bèi",
+        meaning: "chuẩn bị",
+        example: "我准备好了。(Wǒ zhǔnbèi hǎo le.) - Tôi chuẩn bị xong rồi.",
+        note: "zhǔn (thanh 3) + bèi (thanh 4).",
+        status: "new"
+      },
+      {
+        id: 4,
+        lang: "zh",
+        word: "听懂",
+        phonetic: "tīng dǒng",
+        meaning: "nghe hiểu",
+        example: "你说得太快，我没听懂。(Nǐ shuō de tài kuài, wǒ méi tīngdǒng.) - Bạn nói nhanh quá, tôi chưa nghe hiểu.",
+        note: "tīng (nghe) + dǒng (hiểu) -> kết quả nghe hiểu được.",
+        status: "new"
+      }
+    ];
+
+    let cards = loadData();
+    let index = 0;
+    let flipped = false;
+    let countdownId = null;
+    let remainingSec = 0;
+
+    const langFilter = document.getElementById("langFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const flashcardEl = document.getElementById("flashcard");
+    const positionText = document.getElementById("positionText");
+    const summaryText = document.getElementById("summaryText");
+    const timerSelect = document.getElementById("timerSelect");
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [...STARTER_CARDS];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...STARTER_CARDS];
+      } catch {
+        return [...STARTER_CARDS];
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+    }
+
+    function getVisibleCards() {
+      return cards.filter((item) => {
+        const okLang = langFilter.value === "all" || item.lang === langFilter.value;
+        const okStatus = statusFilter.value === "all" || item.status === statusFilter.value;
+        return okLang && okStatus;
+      });
+    }
+
+    function stopTimer() {
+      if (countdownId) {
+        clearInterval(countdownId);
+        countdownId = null;
+      }
+    }
+
+    function startTimerIfEnabled() {
+      stopTimer();
+      const sec = Number(timerSelect.value);
+      if (!sec || flipped) {
+        timerDisplay.textContent = "--";
+        return;
+      }
+      remainingSec = sec;
+      timerDisplay.textContent = `${remainingSec}s`;
+
+      countdownId = setInterval(() => {
+        remainingSec -= 1;
+        if (remainingSec <= 0) {
+          stopTimer();
+          timerDisplay.textContent = "0s";
+          flipped = true;
+          render();
+        } else {
+          timerDisplay.textContent = `${remainingSec}s`;
+        }
+      }, 1000);
+    }
+
+    function renderStats(visible) {
+      const learned = cards.filter((c) => c.status === "learned").length;
+      const review = cards.filter((c) => c.status === "review").length;
+      summaryText.textContent = `Đã thuộc: ${learned} • Cần ôn: ${review}`;
+      positionText.textContent = visible.length ? `Thẻ ${index + 1} / ${visible.length}` : "Thẻ 0 / 0";
+    }
+
+    function render() {
+      const visible = getVisibleCards();
+      if (index >= visible.length) index = 0;
+      renderStats(visible);
+
+      if (!visible.length) {
+        stopTimer();
+        timerDisplay.textContent = "--";
+        flashcardEl.innerHTML = `<div class="empty-state">Không có thẻ nào phù hợp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const card = visible[index];
+      const langName = card.lang === "en" ? "Tiếng Anh" : "Tiếng Trung";
+      const statusName =
+        card.status === "learned" ? "Đã thuộc" : card.status === "review" ? "Cần ôn lại" : "Mới học";
+
+      if (!flipped) {
+        flashcardEl.innerHTML = `
+          <span class="tag ${card.status}">${langName} • ${statusName}</span>
+          <div class="front-word">${card.word}</div>
+          ${card.phonetic ? `<div class="phonetic">${card.phonetic}</div>` : ""}
+          <div class="helper">Bấm vào thẻ hoặc "Lật thẻ" để xem nghĩa & ví dụ</div>
+        `;
+      } else {
+        flashcardEl.innerHTML = `
+          <span class="tag ${card.status}">${langName} • Mặt sau</span>
+          <div class="back-meaning">${card.meaning}</div>
+          ${card.example ? `<div class="example">${card.example}</div>` : ""}
+          ${card.note ? `<div class="note">Mẹo: ${card.note}</div>` : ""}
+          <div class="helper">Bấm để quay lại mặt trước</div>
+        `;
+      }
+
+      startTimerIfEnabled();
+    }
+
+    function toggleFlip() {
+      const visible = getVisibleCards();
+      if (!visible.length) return;
+      flipped = !flipped;
+      render();
+    }
+
+    function stepCard(delta) {
+      const visible = getVisibleCards();
+      if (!visible.length) return;
+      index = (index + delta + visible.length) % visible.length;
+      flipped = false;
+      render();
+    }
+
+    function markStatus(status) {
+      const visible = getVisibleCards();
+      if (!visible.length) return;
+      visible[index].status = status;
+      saveData();
+      flipped = false;
+      render();
+    }
+
+    function speak(rate) {
+      const visible = getVisibleCards();
+      if (!visible.length) return;
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt hiện tại không hỗ trợ đọc văn bản tự động.");
+        return;
+      }
+      const card = visible[index];
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(card.word);
+      utter.lang = card.lang === "en" ? "en-US" : "zh-CN";
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function shuffleAll() {
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      index = 0;
+      flipped = false;
+      saveData();
+      render();
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(cards, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "studywithme-cards.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    flashcardEl.addEventListener("click", toggleFlip);
+    flashcardEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+
+    document.getElementById("flipBtn").addEventListener("click", toggleFlip);
+    document.getElementById("prevBtn").addEventListener("click", () => stepCard(-1));
+    document.getElementById("nextBtn").addEventListener("click", () => stepCard(1));
+    document.getElementById("speakBtn").addEventListener("click", () => speak(0.95));
+    document.getElementById("slowSpeakBtn").addEventListener("click", () => speak(0.65));
+    document.getElementById("reviewBtn").addEventListener("click", () => markStatus("review"));
+    document.getElementById("learnedBtn").addEventListener("click", () => markStatus("learned"));
+    document.getElementById("shuffleBtn").addEventListener("click", shuffleAll);
+    document.getElementById("exportBtn").addEventListener("click", exportJson);
+
+    const importFileInput = document.getElementById("importFile");
+    document.getElementById("importBtn").addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          if (!Array.isArray(imported)) throw new Error("Invalid format");
+          cards = imported;
+          index = 0;
+          flipped = false;
+          saveData();
+          render();
+        } catch {
+          alert("Tệp JSON không hợp lệ.");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Khôi phục lại bộ từ vựng mẫu ban đầu?")) {
+        cards = [...STARTER_CARDS];
+        index = 0;
+        flipped = false;
+        saveData();
+        render();
+      }
+    });
+
+    langFilter.addEventListener("change", () => {
+      index = 0;
+      flipped = false;
+      render();
+    });
+
+    statusFilter.addEventListener("change", () => {
+      index = 0;
+      flipped = false;
+      render();
+    });
+
+    timerSelect.addEventListener("change", startTimerIfEnabled);
+
+    document.getElementById("cardForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lang = document.getElementById("newLang").value;
+      const word = document.getElementById("newWord").value.trim();
+      const phonetic = document.getElementById("newPhonetic").value.trim();
+      const meaning = document.getElementById("newMeaning").value.trim();
+      const example = document.getElementById("newExample").value.trim();
+      const note = document.getElementById("newNote").value.trim();
+
+      if (!word || !meaning) return;
+
+      cards.push({
+        id: Date.now(),
+        lang,
+        word,
+        phonetic,
+        meaning,
+        example,
+        note,
+        status: "new"
+      });
+
+      saveData();
+      e.target.reset();
+      index = 0;
+      flipped = false;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
+<html>
+<html>
+
+</html>
+</html>
+
+</html><html>
+<html>
+<html>
+<html>
+<html>
+<html>
+
+</html>
+</html>
+</html>
+</html>
+</html>
+</html>
